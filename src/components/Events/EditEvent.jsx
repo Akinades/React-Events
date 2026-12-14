@@ -76,6 +76,8 @@ export default function EditEvent() {
   return <Modal onClose={handleClose}>{content}</Modal>;
 }
 
+// Route loader/action live with the component; they only cost a full reload instead of fast refresh
+// eslint-disable-next-line react-refresh/only-export-components
 export function loader({ params }) {
   return queryClient.fetchQuery({
     queryKey: ["events", params.id],
@@ -83,6 +85,7 @@ export function loader({ params }) {
   });
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export async function action({ request, params }) {
   const formData = await request.formData();
   const updatedEventData = Object.fromEntries(formData);
